@@ -4,6 +4,8 @@ import 'package:fixtura/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:gap/gap.dart';
 import '../providers/tournament_provider.dart';
+import '../services/review_prompt.dart';
+import '../widgets/rate_app_dialog.dart';
 import '../models/tournament.dart';
 import '../models/match.dart';
 import '../models/team.dart';
@@ -25,7 +27,7 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class _DashboardScreenState extends State<DashboardScreen> with RouteAware {
   int _currentNavIndex = 0; // 0 = Home, 1 = Tournaments, 2 = Roulette
   TournamentFilter _tournamentFilter = TournamentFilter.all;
 
@@ -38,6 +40,40 @@ class _DashboardScreenState extends State<DashboardScreen> {
         listen: false,
       ).loadAllTournaments();
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route is PageRoute<void>) routeObserver.subscribe(this, route);
+  }
+
+  @override
+  void dispose() {
+    routeObserver.unsubscribe(this);
+    super.dispose();
+  }
+
+  // Back on the dashboard after using the app: a good time to ask for a rating
+  @override
+  void didPopNext() => _maybeAskForRating();
+
+  Future<void> _maybeAskForRating() async {
+    if (!ReviewPrompt.isSupported) return;
+    final provider = Provider.of<TournamentProvider>(context, listen: false);
+    await provider.loadAllTournaments();
+    final matches = [
+      for (final t in provider.tournaments)
+        if (t.id != null) ...provider.getMatchesForTournamentId(t.id!),
+    ];
+    final hasCompleted = provider.tournaments.any((t) => t.status == 'completed');
+    final due = await ReviewPrompt.isDue(
+      hasCompletedTournament: hasCompleted,
+      matches: matches,
+    );
+    if (!due || !mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    await showRateAppDialog(context);
   }
 
   void _navigateToCreate() {

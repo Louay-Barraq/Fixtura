@@ -12,6 +12,8 @@ import 'package:fixtura/l10n/app_localizations.dart';
 import '../providers/tournament_provider.dart';
 import '../providers/locale_provider.dart';
 import '../services/backup_service.dart';
+import '../services/review_prompt.dart';
+import '../logic/share_text.dart';
 import '../utils/share_origin.dart';
 import '../widgets/app_back_button.dart';
 import '../widgets/main_appbar.dart';
@@ -54,6 +56,13 @@ class SettingsScreen extends StatelessWidget {
           ),
         );
       }
+    }
+  }
+
+  Future<void> _rateApp(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    if (!await ReviewPrompt.openStoreListing() && context.mounted) {
+      _showMessage(context, l10n.couldNotOpenLink(storeUrl), isError: true);
     }
   }
 
@@ -237,6 +246,17 @@ class SettingsScreen extends StatelessWidget {
                     // Section 3: ABOUT & SUPPORT
                     ShortSectionHeader(title: l10n.aboutAndSupport),
                     const Gap(12),
+                    if (ReviewPrompt.isSupported) ...[
+                      _buildSettingsTile(
+                        context,
+                        icon: Icons.star_rounded,
+                        iconColor: const Color(0xFFD71212),
+                        title: l10n.rateFixtura,
+                        subtitle: l10n.rateFixturaSubtitle,
+                        onTap: () => _rateApp(context),
+                      ),
+                      const Gap(10),
+                    ],
                     _buildSettingsTile(
                       context,
                       icon: Icons.privacy_tip_outlined,
@@ -252,14 +272,6 @@ class SettingsScreen extends StatelessWidget {
                       subtitle: l10n.contactDeveloperSubtitle,
                       onTap: () => _launchUrl(context, 'mailto:barraklouay@gmail.com?subject=Fixtura%20Feedback'),
                     ),
-                    // const Gap(10),
-                    // _buildSettingsTile(
-                    //   context,
-                    //   icon: Icons.star_border_rounded,
-                    //   title: l10n.rateFixtura,
-                    //   subtitle: l10n.rateFixturaSubtitle,
-                    //   onTap: () => _launchUrl(context, 'market://details?id=com.louaybarraq.fixtura'),
-                    // ),
                     // const Gap(10),
                     // _buildSettingsTile(
                     //   context,

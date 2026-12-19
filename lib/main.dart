@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fixtura/l10n/app_localizations.dart';
 import 'providers/tournament_provider.dart';
 import 'providers/locale_provider.dart';
+import 'services/review_prompt.dart';
 import 'theme/app_theme.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/onboarding_screen.dart';
@@ -34,6 +35,7 @@ class FixturaApp extends StatelessWidget {
             title: 'Fixtura',
             theme: AppTheme.darkTheme,
             debugShowCheckedModeBanner: false,
+            navigatorObservers: [routeObserver],
             locale: localeProvider.locale,
             localizationsDelegates: const [
               AppLocalizations.delegate,
