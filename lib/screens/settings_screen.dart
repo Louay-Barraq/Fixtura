@@ -21,7 +21,7 @@ import 'onboarding_screen.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
-  final String _appVersion = 'v1.1.0';
+  final String appVersion = 'v1.2.0';
   static const List<String> _languages = ['English', 'Français', 'Español', 'العربية'];
 
   Future<void> _launchUrl(BuildContext context, String urlString) async {
@@ -306,7 +306,7 @@ class SettingsScreen extends StatelessWidget {
 
                     // App Footer Brand Info
                     Text(
-                      'FIXTURA $_appVersion',
+                      'FIXTURA $appVersion',
                       style: const TextStyle(
                         fontFamily: 'BebasNeue',
                         fontSize: 16,
