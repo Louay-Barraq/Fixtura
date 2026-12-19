@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fixtura/l10n/app_localizations.dart';
 
@@ -45,6 +46,16 @@ class _CustomCustomRouletteWheelState extends State<CustomRouletteWheel>
         _determineWinner();
       }
     });
+  }
+
+  @override
+  void didUpdateWidget(CustomRouletteWheel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The slices changed under a running spin, so its result would be wrong
+    if (_isSpinning && !listEquals(oldWidget.items, widget.items)) {
+      _controller.stop();
+      _isSpinning = false;
+    }
   }
 
   void _spinWheel() {

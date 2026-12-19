@@ -30,6 +30,14 @@ class _SettingsDropdownTileState extends State<DropdownTile> {
   }
 
   @override
+  void didUpdateWidget(DropdownTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialValue != oldWidget.initialValue) {
+      selectedValue = widget.initialValue;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -103,7 +111,8 @@ class _SettingsDropdownTileState extends State<DropdownTile> {
                     widget.onChanged(newValue);
                   }
                 },
-                items: widget.options.map<DropdownMenuItem<String>>((
+                // A dropdown can't hold the same value twice
+                items: widget.options.toSet().map<DropdownMenuItem<String>>((
                   String value,
                 ) {
                   return DropdownMenuItem<String>(

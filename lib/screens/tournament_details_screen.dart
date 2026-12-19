@@ -482,6 +482,8 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
 
                 // Custom Roulette Wheel Widget
                 CustomRouletteWheel(
+                  // A spin belongs to one player and round
+                  key: ValueKey((selectedPlayer.id, _selectedRouletteRound)),
                   items: availableTeams,
                   onResult: (winner) {
                     if (selectedPlayer.id != null && selectedPlayer.id != -1) {
