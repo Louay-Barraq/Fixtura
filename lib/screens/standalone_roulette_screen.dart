@@ -15,7 +15,18 @@ class StandaloneRouletteScreen extends StatefulWidget {
 }
 
 class _StandaloneRouletteScreenState extends State<StandaloneRouletteScreen> {
-  List<String> _options = ['Option 1', 'Option 2', 'Option 3', 'Option 4'];
+  List<String>? _initialOptions;
+  late List<String> _options;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialOptions == null) {
+      final l10n = AppLocalizations.of(context)!;
+      _initialOptions = [for (var i = 1; i <= 4; i++) l10n.defaultOption(i)];
+      _options = List.of(_initialOptions!);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +56,9 @@ class _StandaloneRouletteScreenState extends State<StandaloneRouletteScreen> {
                     ShortSectionHeader(title: l10n.addOptions),
                     const Gap(12),
                     DynamicInput(
-                      tagType: 'Options',
-                      hintText: 'Enter roulette option...',
-                      initialTags: _options,
+                      tagType: l10n.optionsCountLabel,
+                      hintText: l10n.optionHint,
+                      initialTags: _initialOptions!,
                       onTagsChanged: (tags) {
                         setState(() {
                           _options = List.from(tags);

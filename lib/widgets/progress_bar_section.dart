@@ -1,3 +1,4 @@
+import 'package:fixtura/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -14,7 +15,7 @@ class ProgressBarSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Progress',
+              AppLocalizations.of(context)?.progress ?? 'Progress',
               style: TextStyle(
                 fontFamily: 'RobotoMono',
                 color: Colors.black,

@@ -356,8 +356,8 @@ class _EditTournamentScreenState extends State<EditTournamentScreen> {
                             ShortSectionHeader(title: l10n.roulettePool),
                             const Gap(12),
                             DynamicInput(
-                              tagType: 'Teams',
-                              hintText: 'Enter team name (e.g. PSG, RMA)...',
+                              tagType: l10n.teamsCountLabel,
+                              hintText: l10n.teamHint,
                               initialTags: _roulettePool,
                               onTagsChanged: (tags) {
                                 setState(() {

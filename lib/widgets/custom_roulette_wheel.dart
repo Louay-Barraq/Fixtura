@@ -137,9 +137,9 @@ class _CustomCustomRouletteWheelState extends State<CustomRouletteWheel>
                     color: Colors.black,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Text(
-                    'CLOSE',
-                    style: TextStyle(
+                  child: Text(
+                    AppLocalizations.of(context)!.close,
+                    style: const TextStyle(
                       fontFamily: 'RobotoMono',
                       fontSize: 14,
                       color: Colors.white,

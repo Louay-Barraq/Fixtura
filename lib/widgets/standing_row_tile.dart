@@ -96,6 +96,8 @@ class StandingRowTile extends StatelessWidget {
             width: 100,
             child: Text(
               gdString,
+              // Keeps the sign in front in right-to-left languages
+              textDirection: TextDirection.ltr,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontFamily: 'RobotoMono',

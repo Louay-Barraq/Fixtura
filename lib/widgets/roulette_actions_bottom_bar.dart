@@ -1,3 +1,4 @@
+import 'package:fixtura/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class RouletteActionsBottomBar extends StatelessWidget {
@@ -16,6 +17,7 @@ class RouletteActionsBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.only(left: 8, right: 8, top: 12, bottom: 10),
@@ -38,9 +40,9 @@ class RouletteActionsBottomBar extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           // Section Title
-          const Text(
-            'ACTIONS',
-            style: TextStyle(
+          Text(
+            l10n.actions,
+            style: const TextStyle(
               fontFamily: 'BebasNeue',
               fontSize: 18,
               letterSpacing: 1,
@@ -55,8 +57,8 @@ class RouletteActionsBottomBar extends StatelessWidget {
             children: [
               Expanded(
                 child: _buildActionButton(
-                  labelLine1: 'AUTO DRAFT',
-                  labelLine2: 'ALL ROUNDS',
+                  labelLine1: l10n.autoDraft,
+                  labelLine2: l10n.allRounds,
                   backgroundColor: const Color(0xFF303030),
                   onTap: onAutoDraftAllRounds,
                 ),
@@ -64,8 +66,8 @@ class RouletteActionsBottomBar extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _buildActionButton(
-                  labelLine1: 'AUTO DRAFT',
-                  labelLine2: 'THIS ROUND',
+                  labelLine1: l10n.autoDraft,
+                  labelLine2: l10n.thisRound,
                   backgroundColor: const Color(0xFF303030),
                   onTap: onAutoDraftThisRound,
                 ),
@@ -73,8 +75,8 @@ class RouletteActionsBottomBar extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _buildActionButton(
-                  labelLine1: 'RESET',
-                  labelLine2: 'THIS ROUND',
+                  labelLine1: l10n.reset,
+                  labelLine2: l10n.thisRound,
                   backgroundColor: const Color(0xFFD71212),
                   onTap: onResetThisRound,
                 ),
@@ -82,8 +84,8 @@ class RouletteActionsBottomBar extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _buildActionButton(
-                  labelLine1: 'RESET ALL',
-                  labelLine2: 'ROUNDS',
+                  labelLine1: l10n.resetAll,
+                  labelLine2: l10n.rounds,
                   backgroundColor: const Color(0xFFD71212),
                   onTap: onResetAllRounds,
                 ),

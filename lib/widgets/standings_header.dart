@@ -1,3 +1,4 @@
+import 'package:fixtura/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class StandingsHeader extends StatelessWidget {
@@ -5,6 +6,7 @@ class StandingsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -19,12 +21,12 @@ class StandingsHeader extends StatelessWidget {
           ),
         ],
       ),
-      child: const Row(
+      child: Row(
         children: [
           SizedBox(
             width: 50,
             child: Text(
-              'RANK',
+              l10n.rankHeader,
               style: TextStyle(
                 fontFamily: 'RobotoMono',
                 fontSize: 12,
@@ -36,7 +38,7 @@ class StandingsHeader extends StatelessWidget {
           SizedBox(width: 12),
           Expanded(
             child: Text(
-              'PLAYER',
+              l10n.playerHeader,
               style: TextStyle(
                 fontFamily: 'RobotoMono',
                 fontSize: 12,
@@ -48,7 +50,7 @@ class StandingsHeader extends StatelessWidget {
           SizedBox(
             width: 100,
             child: Text(
-              'GD',
+              l10n.goalDifferenceHeader,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'RobotoMono',
@@ -61,7 +63,7 @@ class StandingsHeader extends StatelessWidget {
           SizedBox(
             width: 54,
             child: Text(
-              'PTS',
+              l10n.pointsHeader,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'RobotoMono',

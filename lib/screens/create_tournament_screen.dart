@@ -415,7 +415,7 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
                       ShortSectionHeader(title: l10n.managePlayers),
                       const Gap(12),
                       DynamicInput(
-                        tagType: 'Players',
+                        tagType: l10n.playersCountLabel,
                         hintText: l10n.playerHint,
                         onTagsChanged: (players) {
                           setState(() {
@@ -429,7 +429,7 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
                       ShortSectionHeader(title: l10n.manageTeams),
                       const Gap(12),
                       DynamicInput(
-                        tagType: 'Teams',
+                        tagType: l10n.teamsCountLabel,
                         hintText: l10n.teamHint,
                         onTagsChanged: (teams) {
                           setState(() {
