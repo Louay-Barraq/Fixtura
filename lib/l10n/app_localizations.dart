@@ -1109,6 +1109,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SELECTED TEAM'**
   String get selectedTeam;
+
+  /// No description provided for @ratePromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RATE FIXTURA'**
+  String get ratePromptTitle;
+
+  /// No description provided for @ratePromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A rating on Google Play helps other people find Fixtura. It only takes a minute.'**
+  String get ratePromptBody;
+
+  /// No description provided for @ratePromptRate.
+  ///
+  /// In en, this message translates to:
+  /// **'RATE ON PLAY STORE'**
+  String get ratePromptRate;
+
+  /// No description provided for @ratePromptLater.
+  ///
+  /// In en, this message translates to:
+  /// **'LATER'**
+  String get ratePromptLater;
+
+  /// No description provided for @ratePromptNever.
+  ///
+  /// In en, this message translates to:
+  /// **'DON\'T ASK AGAIN'**
+  String get ratePromptNever;
+
+  /// No description provided for @duplicatePlayerNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Two players have the same name. Give each player a different one.'**
+  String get duplicatePlayerNames;
+
+  /// No description provided for @rankHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'RANK'**
+  String get rankHeader;
+
+  /// No description provided for @playerHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'PLAYER'**
+  String get playerHeader;
+
+  /// No description provided for @goalDifferenceHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'GD'**
+  String get goalDifferenceHeader;
+
+  /// No description provided for @pointsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'PTS'**
+  String get pointsHeader;
+
+  /// No description provided for @actions.
+  ///
+  /// In en, this message translates to:
+  /// **'ACTIONS'**
+  String get actions;
+
+  /// No description provided for @autoDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'AUTO DRAFT'**
+  String get autoDraft;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'RESET'**
+  String get reset;
+
+  /// No description provided for @resetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'RESET ALL'**
+  String get resetAll;
+
+  /// No description provided for @allRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'ALL ROUNDS'**
+  String get allRounds;
+
+  /// No description provided for @thisRound.
+  ///
+  /// In en, this message translates to:
+  /// **'THIS ROUND'**
+  String get thisRound;
+
+  /// No description provided for @rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'ROUNDS'**
+  String get rounds;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'CLOSE'**
+  String get close;
+
+  /// No description provided for @playersCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Players'**
+  String get playersCountLabel;
+
+  /// No description provided for @teamsCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams'**
+  String get teamsCountLabel;
+
+  /// No description provided for @optionsCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get optionsCountLabel;
+
+  /// No description provided for @optionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter roulette option...'**
+  String get optionHint;
+
+  /// No description provided for @defaultOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {num}'**
+  String defaultOption(int num);
+
+  /// No description provided for @progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progress;
 }
 
 class _AppLocalizationsDelegate

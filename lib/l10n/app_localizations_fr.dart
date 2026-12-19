@@ -567,4 +567,80 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get selectedTeam => 'ÉQUIPE TIRÉE';
+
+  @override
+  String get ratePromptTitle => 'NOTEZ FIXTURA';
+
+  @override
+  String get ratePromptBody =>
+      'Une note sur Google Play aide d’autres personnes à découvrir Fixtura. Cela ne prend qu’une minute.';
+
+  @override
+  String get ratePromptRate => 'NOTER SUR PLAY STORE';
+
+  @override
+  String get ratePromptLater => 'PLUS TARD';
+
+  @override
+  String get ratePromptNever => 'NE PLUS DEMANDER';
+
+  @override
+  String get duplicatePlayerNames =>
+      'Deux joueurs ont le même nom. Donnez un nom différent à chacun.';
+
+  @override
+  String get rankHeader => 'RANG';
+
+  @override
+  String get playerHeader => 'JOUEUR';
+
+  @override
+  String get goalDifferenceHeader => 'DIFF';
+
+  @override
+  String get pointsHeader => 'PTS';
+
+  @override
+  String get actions => 'ACTIONS';
+
+  @override
+  String get autoDraft => 'TIRAGE AUTO';
+
+  @override
+  String get reset => 'EFFACER';
+
+  @override
+  String get resetAll => 'EFFACER TOUS';
+
+  @override
+  String get allRounds => 'LES TOURS';
+
+  @override
+  String get thisRound => 'CE TOUR';
+
+  @override
+  String get rounds => 'LES TOURS';
+
+  @override
+  String get close => 'FERMER';
+
+  @override
+  String get playersCountLabel => 'Joueurs';
+
+  @override
+  String get teamsCountLabel => 'Équipes';
+
+  @override
+  String get optionsCountLabel => 'Options';
+
+  @override
+  String get optionHint => 'Saisissez une option...';
+
+  @override
+  String defaultOption(int num) {
+    return 'Option $num';
+  }
+
+  @override
+  String get progress => 'Progression';
 }

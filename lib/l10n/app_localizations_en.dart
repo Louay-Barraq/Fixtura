@@ -558,4 +558,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectedTeam => 'SELECTED TEAM';
+
+  @override
+  String get ratePromptTitle => 'RATE FIXTURA';
+
+  @override
+  String get ratePromptBody =>
+      'A rating on Google Play helps other people find Fixtura. It only takes a minute.';
+
+  @override
+  String get ratePromptRate => 'RATE ON PLAY STORE';
+
+  @override
+  String get ratePromptLater => 'LATER';
+
+  @override
+  String get ratePromptNever => 'DON\'T ASK AGAIN';
+
+  @override
+  String get duplicatePlayerNames =>
+      'Two players have the same name. Give each player a different one.';
+
+  @override
+  String get rankHeader => 'RANK';
+
+  @override
+  String get playerHeader => 'PLAYER';
+
+  @override
+  String get goalDifferenceHeader => 'GD';
+
+  @override
+  String get pointsHeader => 'PTS';
+
+  @override
+  String get actions => 'ACTIONS';
+
+  @override
+  String get autoDraft => 'AUTO DRAFT';
+
+  @override
+  String get reset => 'RESET';
+
+  @override
+  String get resetAll => 'RESET ALL';
+
+  @override
+  String get allRounds => 'ALL ROUNDS';
+
+  @override
+  String get thisRound => 'THIS ROUND';
+
+  @override
+  String get rounds => 'ROUNDS';
+
+  @override
+  String get close => 'CLOSE';
+
+  @override
+  String get playersCountLabel => 'Players';
+
+  @override
+  String get teamsCountLabel => 'Teams';
+
+  @override
+  String get optionsCountLabel => 'Options';
+
+  @override
+  String get optionHint => 'Enter roulette option...';
+
+  @override
+  String defaultOption(int num) {
+    return 'Option $num';
+  }
+
+  @override
+  String get progress => 'Progress';
 }

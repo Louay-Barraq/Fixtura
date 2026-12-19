@@ -557,4 +557,80 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectedTeam => 'الفريق المختار';
+
+  @override
+  String get ratePromptTitle => 'قيّم فيكستورا';
+
+  @override
+  String get ratePromptBody =>
+      'تقييمك على Google Play يساعد الآخرين في العثور على فيكستورا. لن يستغرق سوى دقيقة.';
+
+  @override
+  String get ratePromptRate => 'التقييم على متجر Play';
+
+  @override
+  String get ratePromptLater => 'لاحقًا';
+
+  @override
+  String get ratePromptNever => 'لا تسألني مجددًا';
+
+  @override
+  String get duplicatePlayerNames =>
+      'هناك لاعبان بالاسم نفسه. أعطِ كل لاعب اسمًا مختلفًا.';
+
+  @override
+  String get rankHeader => 'المركز';
+
+  @override
+  String get playerHeader => 'اللاعب';
+
+  @override
+  String get goalDifferenceHeader => 'الفارق';
+
+  @override
+  String get pointsHeader => 'النقاط';
+
+  @override
+  String get actions => 'الإجراءات';
+
+  @override
+  String get autoDraft => 'قرعة تلقائية';
+
+  @override
+  String get reset => 'مسح';
+
+  @override
+  String get resetAll => 'مسح كل';
+
+  @override
+  String get allRounds => 'الجولات';
+
+  @override
+  String get thisRound => 'هذه الجولة';
+
+  @override
+  String get rounds => 'الجولات';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get playersCountLabel => 'اللاعبون';
+
+  @override
+  String get teamsCountLabel => 'الفرق';
+
+  @override
+  String get optionsCountLabel => 'الخيارات';
+
+  @override
+  String get optionHint => 'أدخل خيارًا...';
+
+  @override
+  String defaultOption(int num) {
+    return 'خيار $num';
+  }
+
+  @override
+  String get progress => 'التقدم';
 }

@@ -564,4 +564,80 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get selectedTeam => 'EQUIPO ELEGIDO';
+
+  @override
+  String get ratePromptTitle => 'VALORA FIXTURA';
+
+  @override
+  String get ratePromptBody =>
+      'Una valoración en Google Play ayuda a que otras personas encuentren Fixtura. Solo lleva un minuto.';
+
+  @override
+  String get ratePromptRate => 'VALORAR EN PLAY STORE';
+
+  @override
+  String get ratePromptLater => 'MÁS TARDE';
+
+  @override
+  String get ratePromptNever => 'NO VOLVER A PREGUNTAR';
+
+  @override
+  String get duplicatePlayerNames =>
+      'Dos jugadores tienen el mismo nombre. Ponle uno distinto a cada uno.';
+
+  @override
+  String get rankHeader => 'POS.';
+
+  @override
+  String get playerHeader => 'JUGADOR';
+
+  @override
+  String get goalDifferenceHeader => 'DG';
+
+  @override
+  String get pointsHeader => 'PTS';
+
+  @override
+  String get actions => 'ACCIONES';
+
+  @override
+  String get autoDraft => 'SORTEO AUTO';
+
+  @override
+  String get reset => 'BORRAR';
+
+  @override
+  String get resetAll => 'BORRAR TODAS';
+
+  @override
+  String get allRounds => 'LAS RONDAS';
+
+  @override
+  String get thisRound => 'ESTA RONDA';
+
+  @override
+  String get rounds => 'LAS RONDAS';
+
+  @override
+  String get close => 'CERRAR';
+
+  @override
+  String get playersCountLabel => 'Jugadores';
+
+  @override
+  String get teamsCountLabel => 'Equipos';
+
+  @override
+  String get optionsCountLabel => 'Opciones';
+
+  @override
+  String get optionHint => 'Escribe una opción...';
+
+  @override
+  String defaultOption(int num) {
+    return 'Opción $num';
+  }
+
+  @override
+  String get progress => 'Progreso';
 }
