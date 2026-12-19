@@ -29,10 +29,15 @@ class _DynamicInputState extends State<DynamicInput> {
   }
 
   void _addTag() {
-    final text = _textController.text.trim();
-    if (text.isNotEmpty && !_tags.contains(text)) {
+    // "John, David" adds two names. Commas also separate the stored roulette
+    // pool, so a single name can't hold one.
+    final added = <String>{
+      for (final part in _textController.text.split(RegExp('[,،]')))
+        if (part.trim().isNotEmpty && !_tags.contains(part.trim())) part.trim(),
+    };
+    if (added.isNotEmpty) {
       setState(() {
-        _tags.add(text);
+        _tags.addAll(added);
         _textController.clear();
       });
       widget.onTagsChanged?.call(_tags);
