@@ -94,12 +94,23 @@ class _EditTournamentScreenState extends State<EditTournamentScreen> {
       return;
     }
 
-    setState(() => _isSaving = true);
-
     final updatedPlayerNames = <int, String>{};
     for (final entry in _playerControllers.entries) {
       updatedPlayerNames[entry.key] = entry.value.text.trim();
     }
+
+    final entered = updatedPlayerNames.values.where((n) => n.isNotEmpty).toList();
+    if (entered.toSet().length != entered.length) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.duplicatePlayerNames),
+          backgroundColor: const Color(0xFFD71212),
+        ),
+      );
+      return;
+    }
+
+    setState(() => _isSaving = true);
 
     final provider = Provider.of<TournamentProvider>(context, listen: false);
     final success = await provider.updateTournamentSettings(
