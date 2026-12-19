@@ -149,9 +149,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final activeTournaments = provider.tournaments
         .where((t) => t.status == 'active')
         .toList();
-    final lastTournament = activeTournaments.isNotEmpty
-        ? activeTournaments.last
-        : (provider.tournaments.isNotEmpty ? provider.tournaments.last : null);
+    // The list is ordered newest first
+    final lastTournament = activeTournaments.firstOrNull ?? provider.tournaments.firstOrNull;
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
