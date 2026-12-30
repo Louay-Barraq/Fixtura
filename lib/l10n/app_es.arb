@@ -97,8 +97,8 @@
   "laterResultWarningTitle": "¿BORRAR UN RESULTADO POSTERIOR?",
   "laterResultWarningBody": "Cambiar este resultado borrará el de: {round}, y el de las rondas siguientes. Tendrás que introducirlos de nuevo.",
   "laterResultWarningContinue": "CONTINUAR",
-  "knockoutDrawNotAllowed": "No se permite el empate en una eliminatoria. Elige al ganador de la tanda de penaltis.",
-  "penaltyShootoutWinner": "GANADOR EN LOS PENALTIS",
+  "knockoutDrawNotAllowed": "No se permite el empate en una eliminatoria. Introduce el resultado de la tanda de penaltis.",
+  "penaltyShootout": "TANDA DE PENALTIS",
   "tbd": "POR DEFINIR",
   "bye": "DESCANSA",
   "notDrafted": "SIN SORTEAR",
@@ -191,5 +191,16 @@
   "optionsCountLabel": "Opciones",
   "optionHint": "Escribe una opción...",
   "defaultOption": "Opción {num}",
-  "progress": "Progreso"
+  "progress": "Progreso",
+  "penaltiesShort": "pen.",
+  "bracketTab": "CUADRO",
+  "randomDraw": "Sorteo aleatorio",
+  "randomDrawSubtitle": "Mezcla a los jugadores. Desactívalo para mantener el orden escrito",
+  "drawTitle": "EL SORTEO",
+  "drawContinue": "EMPEZAR",
+  "rematch": "REVANCHA",
+  "championTitle": "CAMPEÓN",
+  "shareImage": "COMPARTIR IMAGEN",
+  "shareText": "COMPARTIR TEXTO",
+  "shareImageFailed": "No se pudo crear la imagen."
 }

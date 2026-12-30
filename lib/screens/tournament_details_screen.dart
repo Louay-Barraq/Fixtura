@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fixtura/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:gap/gap.dart';
 import '../models/match.dart';
 import '../models/team.dart';
@@ -9,9 +8,9 @@ import '../models/tournament.dart';
 import '../models/standing.dart';
 import '../providers/tournament_provider.dart';
 import '../logic/tournament_rules.dart';
-import '../logic/share_text.dart';
-import '../utils/share_origin.dart';
 import '../widgets/app_back_button.dart';
+import '../widgets/bracket_view.dart';
+import '../widgets/champion_banner.dart';
 import '../widgets/circle_icon_button.dart';
 import '../widgets/tournament_appbar.dart';
 import '../widgets/tournament_tab_bar.dart';
@@ -24,6 +23,8 @@ import '../widgets/custom_roulette_wheel.dart';
 import '../widgets/dropdown_tile.dart';
 import '../widgets/player_status_tile.dart';
 import '../widgets/roulette_actions_bottom_bar.dart';
+import '../widgets/share_results_sheet.dart';
+import 'draw_reveal_screen.dart';
 import 'edit_tournament_screen.dart';
 
 class TournamentDetailsScreen extends StatefulWidget {
@@ -41,6 +42,7 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
   int _selectedRouletteRound = -1;
   bool _initializedRound = false;
   int? _selectedPlayerId;
+  bool _creatingRematch = false;
 
   @override
   void initState() {
@@ -129,20 +131,16 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
                       child: Semantics(
                         label: AppLocalizations.of(context)!.shareResults,
                         button: true,
-                        child: Builder(
-                          builder: (buttonContext) => CircleIconButton(
-                            icon: Icons.share_rounded,
-                            onTap: () => SharePlus.instance.share(
-                              ShareParams(
-                                text: buildShareText(
-                                  l10n: AppLocalizations.of(context)!,
-                                  tournament: tournament,
-                                  teams: teams,
-                                  matches: matches,
-                                ),
-                                subject: tournament.name,
-                                sharePositionOrigin: shareOrigin(buttonContext),
-                              ),
+                        child: CircleIconButton(
+                          icon: Icons.share_rounded,
+                          onTap: () => showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (_) => ShareResultsSheet(
+                              tournament: tournament,
+                              teams: teams,
+                              matches: matches,
                             ),
                           ),
                         ),
@@ -170,9 +168,14 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
                 ),
                 const Gap(12),
 
-                // Tournament Tab Bar (FIXTURES / STANDINGS / ROULETTE)
+                // A league has a table, a knockout a bracket, groups have both
                 TournamentTabBar(
-                  isRouletteEnabled: showRouletteTab,
+                  tabs: [
+                    TournamentTab.fixtures,
+                    if (tournament.type != TournamentType.knockout) TournamentTab.standings,
+                    if (tournament.type != TournamentType.roundRobin) TournamentTab.bracket,
+                    if (showRouletteTab) TournamentTab.roulette,
+                  ],
                   initialTab: _activeTab,
                   onTabSelected: (tab) {
                     setState(() {
@@ -206,6 +209,8 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
         return _buildFixturesTab(tournament, teams, matches, provider);
       case TournamentTab.standings:
         return _buildStandingsTab(provider);
+      case TournamentTab.bracket:
+        return _buildBracketTab(tournament, teams, matches);
       case TournamentTab.roulette:
         return _buildRouletteTab(provider, tournament, teams);
     }
@@ -236,8 +241,16 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
 
     final filteredMatches = matches.where((m) => m.roundNumber == _selectedRound).toList();
 
+    final champion = teams.where((t) => t.id == provider.championTeamId).firstOrNull;
+
     return Column(
       children: [
+        if (champion != null)
+          ChampionBanner(
+            championName: champion.name,
+            onRematch: _creatingRematch ? null : () => _startRematch(provider, tournament),
+          ),
+
         // Horizontally Scrollable Round Chips Selector
         SizedBox(
           height: 52,
@@ -332,6 +345,51 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
       );
     }
     return widgets;
+  }
+
+  Future<void> _startRematch(TournamentProvider provider, Tournament tournament) async {
+    final l10n = AppLocalizations.of(context)!;
+    setState(() => _creatingRematch = true);
+    final id = await provider.createRematch(tournament.id!);
+    if (!mounted) return;
+    setState(() => _creatingRematch = false);
+
+    if (id != null) {
+      openNewTournament(context, tournamentId: id, type: tournament.type, randomDraw: true);
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(l10n.failedToCreateTournament, style: const TextStyle(color: Colors.white)),
+        backgroundColor: const Color(0xFFD71212),
+      ),
+    );
+  }
+
+  // --- BRACKET TAB VIEW ---
+  Widget _buildBracketTab(Tournament tournament, List<Team> teams, List<MatchModel> matches) {
+    final bracket = bracketMatches(tournament.type, matches);
+    if (bracket.isEmpty) {
+      return Center(
+        child: Text(
+          AppLocalizations.of(context)!.noMatchesYet,
+          style: const TextStyle(fontFamily: 'RobotoMono', color: Colors.black),
+        ),
+      );
+    }
+
+    Team? find(int? id) => teams.where((t) => t.id == id).firstOrNull;
+    return BracketView(
+      matches: bracket,
+      teams: teams,
+      onMatchTap: (match) => showScoreSheet(
+        context,
+        match: match,
+        homeTeam: find(match.homeTeamId),
+        awayTeam: find(match.awayTeamId),
+        tournamentType: TournamentType.knockout,
+      ),
+    );
   }
 
   // --- STANDINGS TAB VIEW ---

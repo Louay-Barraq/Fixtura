@@ -97,8 +97,8 @@
   "laterResultWarningTitle": "EFFACER UN RÉSULTAT SUIVANT ?",
   "laterResultWarningBody": "Modifier ce score effacera le résultat de : {round}, ainsi que des tours suivants. Vous devrez les saisir à nouveau.",
   "laterResultWarningContinue": "CONTINUER",
-  "knockoutDrawNotAllowed": "Le match nul n'est pas permis en élimination directe. Choisissez le vainqueur aux tirs au but.",
-  "penaltyShootoutWinner": "VAINQUEUR AUX TIRS AU BUT",
+  "knockoutDrawNotAllowed": "Le match nul n'est pas permis en élimination directe. Saisissez le score des tirs au but.",
+  "penaltyShootout": "TIRS AU BUT",
   "tbd": "À VENIR",
   "bye": "EXEMPT",
   "notDrafted": "NON TIRÉ",
@@ -191,5 +191,16 @@
   "optionsCountLabel": "Options",
   "optionHint": "Saisissez une option...",
   "defaultOption": "Option {num}",
-  "progress": "Progression"
+  "progress": "Progression",
+  "penaltiesShort": "t.a.b.",
+  "bracketTab": "TABLEAU",
+  "randomDraw": "Tirage au sort",
+  "randomDrawSubtitle": "Mélange les joueurs. Désactivez pour garder l'ordre saisi",
+  "drawTitle": "LE TIRAGE",
+  "drawContinue": "COMMENCER",
+  "rematch": "REVANCHE",
+  "championTitle": "CHAMPION",
+  "shareImage": "PARTAGER L'IMAGE",
+  "shareText": "PARTAGER LE TEXTE",
+  "shareImageFailed": "Impossible de créer l'image."
 }

@@ -407,6 +407,8 @@ class _DashboardScreenState extends State<DashboardScreen> with RouteAware {
       player2Name: player2Name,
       player1Score: lastMatch?.homeScore,
       player2Score: lastMatch?.awayScore,
+      player1Penalties: lastMatch?.homePenalties,
+      player2Penalties: lastMatch?.awayPenalties,
       onTap: () => _navigateToDetails(t.id!),
     );
   }

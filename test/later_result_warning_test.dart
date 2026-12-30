@@ -116,11 +116,11 @@ void main() {
       expect(match(2, 0).isPlayed, isFalse);
     });
 
-    testWidgets('saving a knockout draw without a penalty winner explains why inside the sheet', (tester) async {
+    testWidgets('saving a knockout draw without a shootout winner explains why inside the sheet', (tester) async {
       await tester.runAsync(playedBracket);
       await openDialog(tester, round: 2, pos: 1); // second semi: both players known, no result
 
-      const warning = "A draw isn't allowed in a knockout match. Pick the penalty shootout winner.";
+      const warning = "A draw isn't allowed in a knockout match. Enter the penalty shootout score.";
       expect(find.text(warning), findsNothing);
 
       await tester.tap(find.text('SAVE RESULT'));
@@ -128,12 +128,20 @@ void main() {
       expect(find.text(warning), findsOneWidget);
       expect(match(2, 1).isPlayed, isFalse);
 
-      // Picking a winner clears the warning
-      final finalMatch = match(2, 1);
-      final homeName = provider.activeTeams.firstWhere((t) => t.id == finalMatch.homeTeamId).name;
-      await tester.tap(find.text(homeName).last);
+      // Scoring a penalty clears the warning
+      await tester.tap(find.byIcon(Icons.add).at(2)); // home penalties
       await tester.pumpAndSettle();
       expect(find.text(warning), findsNothing);
+
+      // Saving keeps the draw and stores the shootout next to it
+      await tester.tap(find.text('SAVE RESULT'));
+      for (var i = 0; i < 20 && !match(2, 1).isPlayed; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+        await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
+      }
+      final saved = match(2, 1);
+      expect([saved.homeScore, saved.awayScore, saved.homePenalties, saved.awayPenalties], [0, 0, 1, 0]);
+      expect(match(3, 0).awayTeamId, saved.homeTeamId);
     });
   });
 }

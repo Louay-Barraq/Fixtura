@@ -97,8 +97,8 @@
   "laterResultWarningTitle": "حذف نتيجة لاحقة؟",
   "laterResultWarningBody": "سيؤدي تغيير هذه النتيجة إلى حذف نتيجة {round} وكل الأدوار التي تليها، وسيتعين عليك إدخالها من جديد.",
   "laterResultWarningContinue": "متابعة",
-  "knockoutDrawNotAllowed": "التعادل غير مسموح في مباريات خروج المغلوب. اختر الفائز بركلات الترجيح.",
-  "penaltyShootoutWinner": "الفائز بركلات الترجيح",
+  "knockoutDrawNotAllowed": "التعادل غير مسموح في مباريات خروج المغلوب. أدخل نتيجة ركلات الترجيح.",
+  "penaltyShootout": "ركلات الترجيح",
   "tbd": "لم يُحدَّد",
   "bye": "راحة",
   "notDrafted": "لم يُسحب بعد",
@@ -191,5 +191,16 @@
   "optionsCountLabel": "الخيارات",
   "optionHint": "أدخل خيارًا...",
   "defaultOption": "خيار {num}",
-  "progress": "التقدم"
+  "progress": "التقدم",
+  "penaltiesShort": "ر.ت",
+  "bracketTab": "الأدوار الإقصائية",
+  "randomDraw": "قرعة عشوائية",
+  "randomDrawSubtitle": "خلط ترتيب اللاعبين. أوقفها للإبقاء على الترتيب الذي كتبته",
+  "drawTitle": "القرعة",
+  "drawContinue": "ابدأ اللعب",
+  "rematch": "إعادة البطولة",
+  "championTitle": "البطل",
+  "shareImage": "مشاركة كصورة",
+  "shareText": "مشاركة كنص",
+  "shareImageFailed": "تعذّر إنشاء الصورة."
 }

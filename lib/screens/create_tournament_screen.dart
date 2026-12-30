@@ -15,7 +15,7 @@ import '../widgets/points_settings_card.dart';
 import '../widgets/toggle_setting_tile.dart';
 import '../widgets/dynamic_input.dart';
 import '../widgets/create_tournament_button.dart';
-import 'tournament_details_screen.dart';
+import 'draw_reveal_screen.dart';
 
 class CreateTournamentScreen extends StatefulWidget {
   const CreateTournamentScreen({super.key});
@@ -39,6 +39,7 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
   bool _useRoulette = false;
   bool _rouletteUnique = true;
   bool _rouletteRoundUnique = true;
+  bool _randomDraw = true;
   int _groupCount = 2;
   int _qualifiersPerGroup = 2;
 
@@ -181,21 +182,15 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
       rouletteRoundUnique: _useRoulette ? _rouletteRoundUnique : true,
       groupCount: _groupCount,
       qualifiersPerGroup: _qualifiersPerGroup,
+      randomDraw: _randomDraw,
     );
 
     if (tournamentId != null && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n.tournamentCreatedSuccess, style: const TextStyle(color: Colors.white)),
-          backgroundColor: Colors.black,
-        ),
-      );
-      Navigator.pushReplacement(
+      openNewTournament(
         context,
-        MaterialPageRoute(
-          builder: (context) =>
-              TournamentDetailsScreen(tournamentId: tournamentId),
-        ),
+        tournamentId: tournamentId,
+        type: _type,
+        randomDraw: _randomDraw,
       );
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -422,6 +417,13 @@ class _CreateTournamentScreenState extends State<CreateTournamentScreen> {
                             _playerNames = List.from(players);
                           });
                         },
+                      ),
+                      const Gap(12),
+                      ToggleSettingTile(
+                        title: l10n.randomDraw,
+                        subtitle: l10n.randomDrawSubtitle,
+                        initialValue: _randomDraw,
+                        onChanged: (val) => setState(() => _randomDraw = val),
                       ),
                       const Gap(24),
 

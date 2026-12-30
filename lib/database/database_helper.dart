@@ -23,7 +23,7 @@ class DatabaseHelper {
 
     return await openDatabase(
       path,
-      version: 5,
+      version: 6,
       onCreate: _createDB,
       onUpgrade: _upgradeDB,
       onOpen: (db) async {
@@ -61,6 +61,10 @@ class DatabaseHelper {
       await db.execute('ALTER TABLE tournaments ADD COLUMN qualifiers_per_group INTEGER NOT NULL DEFAULT 0');
       await db.execute('ALTER TABLE teams ADD COLUMN group_index INTEGER');
       await db.execute('ALTER TABLE matches ADD COLUMN group_index INTEGER');
+    }
+    if (oldVersion < 6) {
+      await db.execute('ALTER TABLE matches ADD COLUMN home_penalties INTEGER');
+      await db.execute('ALTER TABLE matches ADD COLUMN away_penalties INTEGER');
     }
   }
 
@@ -125,6 +129,8 @@ class DatabaseHelper {
         away_team_id INTEGER,
         home_score INTEGER,
         away_score INTEGER,
+        home_penalties INTEGER,
+        away_penalties INTEGER,
         is_played INTEGER NOT NULL DEFAULT 0,
         round_number INTEGER NOT NULL,
         round_name TEXT NOT NULL,

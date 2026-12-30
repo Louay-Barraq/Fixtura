@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:fixtura/l10n/app_localizations.dart';
 
-enum TournamentTab { fixtures, standings, roulette }
+enum TournamentTab { fixtures, standings, bracket, roulette }
 
 class TournamentTabBar extends StatefulWidget {
-  final bool isRouletteEnabled;
+  /// Tabs to show, two per row. An odd last one is centered on its own row.
+  final List<TournamentTab> tabs;
   final TournamentTab initialTab;
   final ValueChanged<TournamentTab> onTabSelected;
 
   const TournamentTabBar({
     super.key,
-    required this.isRouletteEnabled,
+    required this.tabs,
     this.initialTab = TournamentTab.fixtures,
     required this.onTabSelected,
   });
@@ -52,65 +53,41 @@ class _TournamentTabBarState extends State<TournamentTabBar> {
           ),
         ],
       ),
-      child: widget.isRouletteEnabled
-          ? Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Top Row: FIXTURES & STANDINGS
-                Row(
-                  children: [
-                    Expanded(
-                      child: _buildTabButton(
-                        label: AppLocalizations.of(context)!.fixtures,
-                        tab: TournamentTab.fixtures,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _buildTabButton(
-                        label: AppLocalizations.of(context)!.standings,
-                        tab: TournamentTab.standings,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-
-                // Bottom Center: ROULETTE (80% width)
-                FractionallySizedBox(
-                  widthFactor: 0.5,
-                  child: _buildTabButton(
-                    label: AppLocalizations.of(context)!.rouletteUpper,
-                    tab: TournamentTab.roulette,
-                  ),
-                ),
-              ],
-            )
-          : Row(
-              children: [
-                // Horizontal Row: FIXTURES & STANDINGS only
-                Expanded(
-                  child: _buildTabButton(
-                    label: AppLocalizations.of(context)!.fixtures,
-                    tab: TournamentTab.fixtures,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _buildTabButton(
-                    label: AppLocalizations.of(context)!.standings,
-                    tab: TournamentTab.standings,
-                  ),
-                ),
-              ],
-            ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < widget.tabs.length; i += 2) ...[
+            if (i > 0) const SizedBox(height: 10),
+            if (i + 1 < widget.tabs.length)
+              Row(
+                children: [
+                  Expanded(child: _buildTabButton(widget.tabs[i])),
+                  const SizedBox(width: 12),
+                  Expanded(child: _buildTabButton(widget.tabs[i + 1])),
+                ],
+              )
+            else
+              FractionallySizedBox(
+                widthFactor: 0.5,
+                child: _buildTabButton(widget.tabs[i]),
+              ),
+          ],
+        ],
+      ),
     );
   }
 
-  Widget _buildTabButton({
-    required String label,
-    required TournamentTab tab,
-  }) {
+  String _label(TournamentTab tab) {
+    final l10n = AppLocalizations.of(context)!;
+    return switch (tab) {
+      TournamentTab.fixtures => l10n.fixtures,
+      TournamentTab.standings => l10n.standings,
+      TournamentTab.bracket => l10n.bracketTab,
+      TournamentTab.roulette => l10n.rouletteUpper,
+    };
+  }
+
+  Widget _buildTabButton(TournamentTab tab) {
     final bool isSelected = currentTab == tab;
 
     return GestureDetector(
@@ -131,7 +108,7 @@ class _TournamentTabBarState extends State<TournamentTabBar> {
         ],
         ),
         child: Text(
-          label,
+          _label(tab),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'RobotoMono',

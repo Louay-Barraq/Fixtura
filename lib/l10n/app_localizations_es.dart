@@ -318,10 +318,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get knockoutDrawNotAllowed =>
-      'No se permite el empate en una eliminatoria. Elige al ganador de la tanda de penaltis.';
+      'No se permite el empate en una eliminatoria. Introduce el resultado de la tanda de penaltis.';
 
   @override
-  String get penaltyShootoutWinner => 'GANADOR EN LOS PENALTIS';
+  String get penaltyShootout => 'TANDA DE PENALTIS';
 
   @override
   String get tbd => 'POR DEFINIR';
@@ -640,4 +640,38 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get progress => 'Progreso';
+
+  @override
+  String get penaltiesShort => 'pen.';
+
+  @override
+  String get bracketTab => 'CUADRO';
+
+  @override
+  String get randomDraw => 'Sorteo aleatorio';
+
+  @override
+  String get randomDrawSubtitle =>
+      'Mezcla a los jugadores. Desactívalo para mantener el orden escrito';
+
+  @override
+  String get drawTitle => 'EL SORTEO';
+
+  @override
+  String get drawContinue => 'EMPEZAR';
+
+  @override
+  String get rematch => 'REVANCHA';
+
+  @override
+  String get championTitle => 'CAMPEÓN';
+
+  @override
+  String get shareImage => 'COMPARTIR IMAGEN';
+
+  @override
+  String get shareText => 'COMPARTIR TEXTO';
+
+  @override
+  String get shareImageFailed => 'No se pudo crear la imagen.';
 }

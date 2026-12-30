@@ -10,6 +10,8 @@ class TournamentCard extends StatelessWidget {
   final String? player2Name;
   final int? player1Score;
   final int? player2Score;
+  final int? player1Penalties;
+  final int? player2Penalties;
   final bool hasLastMatch;
   final VoidCallback? onTap;
 
@@ -21,9 +23,15 @@ class TournamentCard extends StatelessWidget {
     this.player2Name,
     this.player1Score,
     this.player2Score,
+    this.player1Penalties,
+    this.player2Penalties,
     this.hasLastMatch = false,
     this.onTap,
   });
+
+  // "2", or "2 (4)" when a shootout decided the match
+  String _score(int? score, int? penalties) =>
+      penalties == null ? '${score ?? 0}' : '${score ?? 0} ($penalties)';
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +151,7 @@ class TournamentCard extends StatelessWidget {
                                 Expanded(
                                   child: Center(
                                     child: Text(
-                                      '${player1Score ?? 0}',
+                                      _score(player1Score, player1Penalties),
                                       style: const TextStyle(
                                         fontFamily: 'RobotoMono',
                                         fontSize: 14,
@@ -156,7 +164,7 @@ class TournamentCard extends StatelessWidget {
                                 Expanded(
                                   child: Center(
                                     child: Text(
-                                      '${player2Score ?? 0}',
+                                      _score(player2Score, player2Penalties),
                                       style: const TextStyle(
                                         fontFamily: 'RobotoMono',
                                         fontSize: 14,

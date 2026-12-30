@@ -139,6 +139,36 @@ class TournamentProvider extends ChangeNotifier {
     }
   }
 
+  /// Creates a new tournament with the same players, format and rules as
+  /// [tournamentId], freshly drawn and with no results. Returns its id.
+  Future<int?> createRematch(int tournamentId) async {
+    try {
+      final original = await _dbHelper.getTournament(tournamentId);
+      if (original == null) return null;
+      final players = await _dbHelper.getTeamsForTournament(tournamentId);
+      final existing = await _dbHelper.getAllTournaments();
+      return await createTournament(
+        name: rematchName(original.name, existing.map((t) => t.name)),
+        type: original.type,
+        legs: original.legs,
+        teamNames: [for (final p in players) p.name],
+        pointsWin: original.pointsForWin,
+        pointsDraw: original.pointsForDraw,
+        pointsLoss: original.pointsForLoss,
+        useRoulette: original.useRoulette,
+        roulettePool: original.roulettePool,
+        rouletteUnique: original.rouletteUnique,
+        rouletteRoundUnique: original.rouletteRoundUnique,
+        groupCount: original.groupCount,
+        qualifiersPerGroup: original.qualifiersPerGroup,
+        randomDraw: true,
+      );
+    } catch (e) {
+      debugPrint("Error creating rematch: $e");
+      return null;
+    }
+  }
+
   // Create a new tournament
   Future<int?> createTournament({
     required String name,
@@ -154,7 +184,13 @@ class TournamentProvider extends ChangeNotifier {
     bool rouletteRoundUnique = true,
     int groupCount = 0,
     int qualifiersPerGroup = 0,
+    bool randomDraw = false,
+    Random? random,
   }) async {
+    // Groups, bracket slots and the schedule all follow the order of the names
+    final entrants = [...teamNames];
+    if (randomDraw) entrants.shuffle(random);
+
     final isGroups = type == TournamentType.groupsKnockout;
     if (isGroups &&
         (!groupCountOptions.contains(groupCount) ||
@@ -198,11 +234,11 @@ class TournamentProvider extends ChangeNotifier {
           '#5AC8FA', '#4CD964', '#000000', '#8E8E93'
         ];
         
-        for (int i = 0; i < teamNames.length; i++) {
+        for (int i = 0; i < entrants.length; i++) {
           final teamColor = colors[i % colors.length];
           final team = Team(
             tournamentId: tournamentId!,
-            name: teamNames[i].trim(),
+            name: entrants[i].trim(),
             colorHex: teamColor,
             // Deal players into groups in entry order: A, B, C, ..., A, B, ...
             groupIndex: isGroups ? i % groupCount : null,
@@ -788,7 +824,13 @@ class TournamentProvider extends ChangeNotifier {
 
   // The earliest already-played match that saving this score would clear,
   // if any. Pass null scores when the result is being reset.
-  MatchModel? laterMatchClearedBy(MatchModel match, int? homeScore, int? awayScore) {
+  MatchModel? laterMatchClearedBy(
+    MatchModel match,
+    int? homeScore,
+    int? awayScore, {
+    int? homePenalties,
+    int? awayPenalties,
+  }) {
     final tournament = _activeTournament;
     if (tournament == null) return null;
 
@@ -805,9 +847,14 @@ class TournamentProvider extends ChangeNotifier {
     if (!nextMatch.isPlayed) return null;
 
     if (homeScore == null || awayScore == null) return nextMatch;
-    if (homeScore == awayScore) return null;
-
-    final winnerId = homeScore > awayScore ? match.homeTeamId : match.awayTeamId;
+    final winnerId = knockoutWinner(match.copyWith(
+      homeScore: homeScore,
+      awayScore: awayScore,
+      homePenalties: homePenalties,
+      awayPenalties: awayPenalties,
+      isPlayed: true,
+    ));
+    if (winnerId == null) return null;
     final advancedId = match.nextMatchIsHome == true ? nextMatch.homeTeamId : nextMatch.awayTeamId;
     return winnerId == advancedId ? null : nextMatch;
   }
@@ -851,8 +898,14 @@ class TournamentProvider extends ChangeNotifier {
     return cleared.isEmpty ? null : cleared.first;
   }
 
-  // Update a match score
-  Future<void> updateMatchScore(int matchId, int? homeScore, int? awayScore) async {
+  // Update a match score. The penalties are kept only for a drawn knockout match.
+  Future<void> updateMatchScore(
+    int matchId,
+    int? homeScore,
+    int? awayScore, {
+    int? homePenalties,
+    int? awayPenalties,
+  }) async {
     _isLoading = true;
     notifyListeners();
 
@@ -864,9 +917,14 @@ class TournamentProvider extends ChangeNotifier {
         final tournament = await _dbHelper.getTournament(match.tournamentId, txn);
         if (tournament == null) return;
 
+        final isShootout = isKnockoutStage(tournament.type, match) &&
+            homeScore != null &&
+            homeScore == awayScore;
         final updatedMatch = match.copyWith(
           homeScore: homeScore,
           awayScore: awayScore,
+          homePenalties: isShootout ? homePenalties : null,
+          awayPenalties: isShootout ? awayPenalties : null,
           isPlayed: homeScore != null && awayScore != null,
         );
 
@@ -917,6 +975,8 @@ class TournamentProvider extends ChangeNotifier {
     final resetMatch = match.copyWith(
       homeScore: null,
       awayScore: null,
+      homePenalties: null,
+      awayPenalties: null,
       isPlayed: false,
     );
     await _dbHelper.updateMatch(resetMatch, txn);
@@ -939,21 +999,8 @@ class TournamentProvider extends ChangeNotifier {
   Future<void> _propagateWinner(MatchModel match, [DatabaseExecutor? txn]) async {
     if (match.nextMatchId == null) return;
 
-    int? winnerId;
-    if (match.homeScore != null && match.awayScore != null) {
-      if (match.homeScore! > match.awayScore!) {
-        winnerId = match.homeTeamId;
-      } else if (match.awayScore! > match.homeScore!) {
-        winnerId = match.awayTeamId;
-      } else {
-        // Tie: cannot propagate without a winner. UI must enforce a winner (e.g. penalties)
-        return;
-      }
-    } else {
-      // Bye case
-      winnerId = match.homeTeamId ?? match.awayTeamId;
-    }
-
+    // Null on a draw without a shootout score, which the score sheet prevents
+    final winnerId = knockoutWinner(match);
     if (winnerId == null) return;
 
     final nextMatch = await _dbHelper.getMatch(match.nextMatchId!, txn);

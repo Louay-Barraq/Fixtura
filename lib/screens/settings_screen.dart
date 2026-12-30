@@ -23,7 +23,7 @@ import 'onboarding_screen.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
-  final String appVersion = 'v1.2.0';
+  final String appVersion = 'v1.3.0';
   static const List<String> _languages = ['English', 'Français', 'Español', 'العربية'];
 
   Future<void> _launchUrl(BuildContext context, String urlString) async {

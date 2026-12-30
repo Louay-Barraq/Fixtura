@@ -687,14 +687,14 @@ abstract class AppLocalizations {
   /// No description provided for @knockoutDrawNotAllowed.
   ///
   /// In en, this message translates to:
-  /// **'A draw isn\'t allowed in a knockout match. Pick the penalty shootout winner.'**
+  /// **'A draw isn\'t allowed in a knockout match. Enter the penalty shootout score.'**
   String get knockoutDrawNotAllowed;
 
-  /// No description provided for @penaltyShootoutWinner.
+  /// No description provided for @penaltyShootout.
   ///
   /// In en, this message translates to:
-  /// **'PENALTY SHOOTOUT WINNER'**
-  String get penaltyShootoutWinner;
+  /// **'PENALTY SHOOTOUT'**
+  String get penaltyShootout;
 
   /// No description provided for @tbd.
   ///
@@ -1253,6 +1253,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Progress'**
   String get progress;
+
+  /// No description provided for @penaltiesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'pens'**
+  String get penaltiesShort;
+
+  /// No description provided for @bracketTab.
+  ///
+  /// In en, this message translates to:
+  /// **'BRACKET'**
+  String get bracketTab;
+
+  /// No description provided for @randomDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Random Draw'**
+  String get randomDraw;
+
+  /// No description provided for @randomDrawSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle the players. Turn off to keep the order you typed'**
+  String get randomDrawSubtitle;
+
+  /// No description provided for @drawTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'THE DRAW'**
+  String get drawTitle;
+
+  /// No description provided for @drawContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'START PLAYING'**
+  String get drawContinue;
+
+  /// No description provided for @rematch.
+  ///
+  /// In en, this message translates to:
+  /// **'REMATCH'**
+  String get rematch;
+
+  /// No description provided for @championTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CHAMPION'**
+  String get championTitle;
+
+  /// No description provided for @shareImage.
+  ///
+  /// In en, this message translates to:
+  /// **'SHARE IMAGE'**
+  String get shareImage;
+
+  /// No description provided for @shareText.
+  ///
+  /// In en, this message translates to:
+  /// **'SHARE TEXT'**
+  String get shareText;
+
+  /// No description provided for @shareImageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the image.'**
+  String get shareImageFailed;
 }
 
 class _AppLocalizationsDelegate

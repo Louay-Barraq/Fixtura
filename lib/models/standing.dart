@@ -26,13 +26,13 @@ class Standing {
     return (won * ptsWin) + (drawn * ptsDraw) + (lost * ptsLoss);
   }
 
-  // Sorting comparator: points (descending), goalDifference (descending), goalsFor (descending), team name (ascending)
-  static int compare(Standing a, Standing b, int ptsWin, int ptsDraw, int ptsLoss) {
+  // Sorting comparator: points, goal difference, then goals scored (all descending).
+  // 0 means the two are level and need a tiebreak, see computeStandings.
+  static int compareRecord(Standing a, Standing b, int ptsWin, int ptsDraw, int ptsLoss) {
     final ptsA = a.points(ptsWin, ptsDraw, ptsLoss);
     final ptsB = b.points(ptsWin, ptsDraw, ptsLoss);
     if (ptsA != ptsB) return ptsB.compareTo(ptsA);
     if (a.goalDifference != b.goalDifference) return b.goalDifference.compareTo(a.goalDifference);
-    if (a.goalsFor != b.goalsFor) return b.goalsFor.compareTo(a.goalsFor);
-    return a.team.name.compareTo(b.team.name);
+    return b.goalsFor.compareTo(a.goalsFor);
   }
 }

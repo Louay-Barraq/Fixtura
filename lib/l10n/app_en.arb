@@ -118,8 +118,8 @@
     }
   },
   "laterResultWarningContinue": "CONTINUE",
-  "knockoutDrawNotAllowed": "A draw isn't allowed in a knockout match. Pick the penalty shootout winner.",
-  "penaltyShootoutWinner": "PENALTY SHOOTOUT WINNER",
+  "knockoutDrawNotAllowed": "A draw isn't allowed in a knockout match. Enter the penalty shootout score.",
+  "penaltyShootout": "PENALTY SHOOTOUT",
   "tbd": "TBD",
   "bye": "BYE",
   "notDrafted": "NOT DRAFTED",
@@ -295,5 +295,16 @@
   "optionHint": "Enter roulette option...",
   "defaultOption": "Option {num}",
   "@defaultOption": {"placeholders": {"num": {"type": "int"}}},
-  "progress": "Progress"
+  "progress": "Progress",
+  "penaltiesShort": "pens",
+  "bracketTab": "BRACKET",
+  "randomDraw": "Random Draw",
+  "randomDrawSubtitle": "Shuffle the players. Turn off to keep the order you typed",
+  "drawTitle": "THE DRAW",
+  "drawContinue": "START PLAYING",
+  "rematch": "REMATCH",
+  "championTitle": "CHAMPION",
+  "shareImage": "SHARE IMAGE",
+  "shareText": "SHARE TEXT",
+  "shareImageFailed": "Couldn't create the image."
 }

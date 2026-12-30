@@ -28,15 +28,19 @@ The app supports:
 - Custom points system for wins, draws, and losses
 - Knockout bracket generation with automatic BYE handling
 - Groups + knockout: 2, 4 or 8 groups, the top 1 or 2 of each group go into a bracket that fills in when the group stage ends
+- Random draw: shuffles the players and reveals the groups or first round one name at a time
 - Optional Team Roulette setup with a configurable roulette pool
 - Option to keep roulette assignments unique across rounds
 
 ### Tournament Details
 
 - Fixture list with round selection
-- League standings table
+- League standings table; players level on points, goal difference and goals scored are split by head-to-head
+- Bracket tab for knockouts: drag, zoom, and tap a match to enter its score
+- Penalty shootout scores for drawn knockout matches
+- Rematch button on a finished tournament (same players and rules, new draw)
 - One standings table per group in a groups + knockout tournament
-- Share button that sends a text summary (champion, tables, latest results, next matches)
+- Share button that sends an image (podium, table or bracket) or a text summary (champion, tables, latest results, next matches)
 - Roulette drafting tab when Team Roulette is enabled
 
 ### Backup

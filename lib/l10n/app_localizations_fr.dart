@@ -317,10 +317,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get knockoutDrawNotAllowed =>
-      'Le match nul n\'est pas permis en élimination directe. Choisissez le vainqueur aux tirs au but.';
+      'Le match nul n\'est pas permis en élimination directe. Saisissez le score des tirs au but.';
 
   @override
-  String get penaltyShootoutWinner => 'VAINQUEUR AUX TIRS AU BUT';
+  String get penaltyShootout => 'TIRS AU BUT';
 
   @override
   String get tbd => 'À VENIR';
@@ -643,4 +643,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get progress => 'Progression';
+
+  @override
+  String get penaltiesShort => 't.a.b.';
+
+  @override
+  String get bracketTab => 'TABLEAU';
+
+  @override
+  String get randomDraw => 'Tirage au sort';
+
+  @override
+  String get randomDrawSubtitle =>
+      'Mélange les joueurs. Désactivez pour garder l\'ordre saisi';
+
+  @override
+  String get drawTitle => 'LE TIRAGE';
+
+  @override
+  String get drawContinue => 'COMMENCER';
+
+  @override
+  String get rematch => 'REVANCHE';
+
+  @override
+  String get championTitle => 'CHAMPION';
+
+  @override
+  String get shareImage => 'PARTAGER L\'IMAGE';
+
+  @override
+  String get shareText => 'PARTAGER LE TEXTE';
+
+  @override
+  String get shareImageFailed => 'Impossible de créer l\'image.';
 }

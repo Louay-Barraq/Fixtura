@@ -33,8 +33,9 @@ class ScoreEntryDialog extends StatefulWidget {
 class _ScoreEntryDialogState extends State<ScoreEntryDialog> {
   late int _homeScore;
   late int _awayScore;
-  int? _penaltyWinnerId;
-  // Set when SAVE is tapped on a knockout draw with no penalty winner picked.
+  late int _homePenalties;
+  late int _awayPenalties;
+  // Set when SAVE is tapped on a knockout draw whose shootout has no winner.
   // Shown inside the sheet: a snackbar would sit behind it, out of sight.
   bool _showPenaltyError = false;
   int _penaltyShakes = 0;
@@ -44,18 +45,24 @@ class _ScoreEntryDialogState extends State<ScoreEntryDialog> {
     super.initState();
     _homeScore = widget.match.homeScore ?? 0;
     _awayScore = widget.match.awayScore ?? 0;
+    _homePenalties = widget.match.homePenalties ?? 0;
+    _awayPenalties = widget.match.awayPenalties ?? 0;
   }
 
   // Asks before a save would wipe a later match's result. True means go ahead.
   Future<bool> _confirmLaterResultCleared(
     int? homeScore,
-    int? awayScore,
-  ) async {
+    int? awayScore, {
+    int? homePenalties,
+    int? awayPenalties,
+  }) async {
     final provider = Provider.of<TournamentProvider>(context, listen: false);
     final clearedMatch = provider.laterMatchClearedBy(
       widget.match,
       homeScore,
       awayScore,
+      homePenalties: homePenalties,
+      awayPenalties: awayPenalties,
     );
     if (clearedMatch == null) return true;
 
@@ -120,34 +127,35 @@ class _ScoreEntryDialogState extends State<ScoreEntryDialog> {
   }
 
   Future<void> _saveScore() async {
-    if (widget.tournamentType == TournamentType.knockout &&
-        _homeScore == _awayScore) {
-      if (_penaltyWinnerId == null) {
-        setState(() {
-          _showPenaltyError = true;
-          _penaltyShakes++;
-        });
-        return;
-      }
-    }
-
-    int finalHScore = _homeScore;
-    int finalAScore = _awayScore;
-
-    if (widget.tournamentType == TournamentType.knockout &&
-        _homeScore == _awayScore) {
-      if (_penaltyWinnerId == widget.homeTeam?.id) {
-        finalHScore += 1;
-      } else {
-        finalAScore += 1;
-      }
-    }
-
-    if (!await _confirmLaterResultCleared(finalHScore, finalAScore) || !mounted)
+    final isShootout =
+        widget.tournamentType == TournamentType.knockout &&
+        _homeScore == _awayScore;
+    if (isShootout && _homePenalties == _awayPenalties) {
+      setState(() {
+        _showPenaltyError = true;
+        _penaltyShakes++;
+      });
       return;
+    }
+
+    final homePenalties = isShootout ? _homePenalties : null;
+    final awayPenalties = isShootout ? _awayPenalties : null;
+    final confirmed = await _confirmLaterResultCleared(
+      _homeScore,
+      _awayScore,
+      homePenalties: homePenalties,
+      awayPenalties: awayPenalties,
+    );
+    if (!confirmed || !mounted) return;
 
     final provider = Provider.of<TournamentProvider>(context, listen: false);
-    provider.updateMatchScore(widget.match.id!, finalHScore, finalAScore);
+    provider.updateMatchScore(
+      widget.match.id!,
+      _homeScore,
+      _awayScore,
+      homePenalties: homePenalties,
+      awayPenalties: awayPenalties,
+    );
 
     Navigator.pop(context);
   }
@@ -332,7 +340,7 @@ class _ScoreEntryDialogState extends State<ScoreEntryDialog> {
                   child: Column(
                     children: [
                       Text(
-                        l10n.penaltyShootoutWinner,
+                        l10n.penaltyShootout,
                         style: const TextStyle(
                           fontFamily: 'BebasNeue',
                           fontSize: 16,
@@ -344,13 +352,20 @@ class _ScoreEntryDialogState extends State<ScoreEntryDialog> {
                       Row(
                         children: [
                           Expanded(
-                            child: _buildPenaltyOption(
+                            child: _buildTeamCounter(
                               name: homeName,
-                              isSelected:
-                                  _penaltyWinnerId == widget.homeTeam?.id,
-                              onTap: () {
+                              score: _homePenalties,
+                              onDecrement: () {
+                                if (_homePenalties > 0) {
+                                  setState(() {
+                                    _homePenalties--;
+                                    _showPenaltyError = false;
+                                  });
+                                }
+                              },
+                              onIncrement: () {
                                 setState(() {
-                                  _penaltyWinnerId = widget.homeTeam?.id;
+                                  _homePenalties++;
                                   _showPenaltyError = false;
                                 });
                               },
@@ -358,13 +373,20 @@ class _ScoreEntryDialogState extends State<ScoreEntryDialog> {
                           ),
                           const Gap(10),
                           Expanded(
-                            child: _buildPenaltyOption(
+                            child: _buildTeamCounter(
                               name: awayName,
-                              isSelected:
-                                  _penaltyWinnerId == widget.awayTeam?.id,
-                              onTap: () {
+                              score: _awayPenalties,
+                              onDecrement: () {
+                                if (_awayPenalties > 0) {
+                                  setState(() {
+                                    _awayPenalties--;
+                                    _showPenaltyError = false;
+                                  });
+                                }
+                              },
+                              onIncrement: () {
                                 setState(() {
-                                  _penaltyWinnerId = widget.awayTeam?.id;
+                                  _awayPenalties++;
                                   _showPenaltyError = false;
                                 });
                               },
@@ -548,39 +570,6 @@ class _ScoreEntryDialogState extends State<ScoreEntryDialog> {
           ],
         ),
       ],
-    );
-  }
-
-  Widget _buildPenaltyOption({
-    required String name,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-        decoration: BoxDecoration(
-          color: isSelected ? Colors.black : const Color(0xFFF1F1F1),
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(
-            color: isSelected ? Colors.black : Colors.grey.shade400,
-          ),
-        ),
-        child: Text(
-          name,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: 'RobotoMono',
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            color: isSelected ? Colors.white : Colors.black,
-          ),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
     );
   }
 }

@@ -312,10 +312,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get knockoutDrawNotAllowed =>
-      'A draw isn\'t allowed in a knockout match. Pick the penalty shootout winner.';
+      'A draw isn\'t allowed in a knockout match. Enter the penalty shootout score.';
 
   @override
-  String get penaltyShootoutWinner => 'PENALTY SHOOTOUT WINNER';
+  String get penaltyShootout => 'PENALTY SHOOTOUT';
 
   @override
   String get tbd => 'TBD';
@@ -634,4 +634,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progress => 'Progress';
+
+  @override
+  String get penaltiesShort => 'pens';
+
+  @override
+  String get bracketTab => 'BRACKET';
+
+  @override
+  String get randomDraw => 'Random Draw';
+
+  @override
+  String get randomDrawSubtitle =>
+      'Shuffle the players. Turn off to keep the order you typed';
+
+  @override
+  String get drawTitle => 'THE DRAW';
+
+  @override
+  String get drawContinue => 'START PLAYING';
+
+  @override
+  String get rematch => 'REMATCH';
+
+  @override
+  String get championTitle => 'CHAMPION';
+
+  @override
+  String get shareImage => 'SHARE IMAGE';
+
+  @override
+  String get shareText => 'SHARE TEXT';
+
+  @override
+  String get shareImageFailed => 'Couldn\'t create the image.';
 }

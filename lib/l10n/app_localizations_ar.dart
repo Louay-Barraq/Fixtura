@@ -312,10 +312,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get knockoutDrawNotAllowed =>
-      'التعادل غير مسموح في مباريات خروج المغلوب. اختر الفائز بركلات الترجيح.';
+      'التعادل غير مسموح في مباريات خروج المغلوب. أدخل نتيجة ركلات الترجيح.';
 
   @override
-  String get penaltyShootoutWinner => 'الفائز بركلات الترجيح';
+  String get penaltyShootout => 'ركلات الترجيح';
 
   @override
   String get tbd => 'لم يُحدَّد';
@@ -633,4 +633,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get progress => 'التقدم';
+
+  @override
+  String get penaltiesShort => 'ر.ت';
+
+  @override
+  String get bracketTab => 'الأدوار الإقصائية';
+
+  @override
+  String get randomDraw => 'قرعة عشوائية';
+
+  @override
+  String get randomDrawSubtitle =>
+      'خلط ترتيب اللاعبين. أوقفها للإبقاء على الترتيب الذي كتبته';
+
+  @override
+  String get drawTitle => 'القرعة';
+
+  @override
+  String get drawContinue => 'ابدأ اللعب';
+
+  @override
+  String get rematch => 'إعادة البطولة';
+
+  @override
+  String get championTitle => 'البطل';
+
+  @override
+  String get shareImage => 'مشاركة كصورة';
+
+  @override
+  String get shareText => 'مشاركة كنص';
+
+  @override
+  String get shareImageFailed => 'تعذّر إنشاء الصورة.';
 }

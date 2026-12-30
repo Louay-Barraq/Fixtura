@@ -6,6 +6,23 @@ import '../models/team.dart';
 import '../models/tournament.dart';
 import 'score_entry_dialog.dart';
 
+/// Opens the sheet where a match's score is entered.
+void showScoreSheet(
+  BuildContext context, {
+  required MatchModel match,
+  required Team? homeTeam,
+  required Team? awayTeam,
+  required TournamentType tournamentType,
+}) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (context) =>
+        ScoreEntryDialog(match: match, homeTeam: homeTeam, awayTeam: awayTeam, tournamentType: tournamentType),
+  );
+}
+
 class CustomMatchCard extends StatelessWidget {
   final MatchModel match;
   final Team? homeTeam;
@@ -26,9 +43,12 @@ class CustomMatchCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isByeMatch = (match.homeTeamId == null || match.awayTeamId == null) &&
+    final isByeMatch =
+        (match.homeTeamId == null || match.awayTeamId == null) &&
         (tournamentType == TournamentType.roundRobin ||
-            (tournamentType == TournamentType.knockout && (match.homeTeamId != null || match.awayTeamId != null) && match.isPlayed));
+            (tournamentType == TournamentType.knockout &&
+                (match.homeTeamId != null || match.awayTeamId != null) &&
+                match.isPlayed));
     final isTbdMatch = (match.homeTeamId == null || match.awayTeamId == null) && !isByeMatch;
     final isPlayed = match.isPlayed;
 
@@ -57,19 +77,13 @@ class CustomMatchCard extends StatelessWidget {
       child: InkWell(
         onTap: (isByeMatch || isTbdMatch)
             ? null
-            : () {
-                showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  backgroundColor: Colors.transparent,
-                  builder: (context) => ScoreEntryDialog(
-                    match: match,
-                    homeTeam: homeTeam,
-                    awayTeam: awayTeam,
-                    tournamentType: tournamentType,
-                  ),
-                );
-              },
+            : () => showScoreSheet(
+                context,
+                match: match,
+                homeTeam: homeTeam,
+                awayTeam: awayTeam,
+                tournamentType: tournamentType,
+              ),
         borderRadius: BorderRadius.circular(10),
         child: Row(
           children: [
@@ -94,11 +108,7 @@ class CustomMatchCard extends StatelessWidget {
                     const Gap(2),
                     Text(
                       homeAssignedTeam,
-                      style: TextStyle(
-                        fontFamily: 'RobotoMono',
-                        fontSize: 11,
-                        color: Colors.grey[600],
-                      ),
+                      style: TextStyle(fontFamily: 'RobotoMono', fontSize: 11, color: Colors.grey[600]),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -110,80 +120,92 @@ class CustomMatchCard extends StatelessWidget {
             // Center Score Box / VS Indicator
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Row(
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Home Score Pill
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.circular(6),
-                      boxShadow: [
-                        BoxShadow(
-                          offset: const Offset(0, 2),
-                          blurRadius: 3,
-                          spreadRadius: 0,
-                          color: Colors.black.withValues(alpha: 0.25),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Home Score Pill
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: Colors.black,
+                          borderRadius: BorderRadius.circular(6),
+                          boxShadow: [
+                            BoxShadow(
+                              offset: const Offset(0, 2),
+                              blurRadius: 3,
+                              spreadRadius: 0,
+                              color: Colors.black.withValues(alpha: 0.25),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: Center(
-                      child: Text(
-                        isPlayed ? '${match.homeScore ?? 0}' : '-',
-                        style: const TextStyle(
-                          fontFamily: 'RobotoMono',
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                        child: Center(
+                          child: Text(
+                            isPlayed ? '${match.homeScore ?? 0}' : '-',
+                            style: const TextStyle(
+                              fontFamily: 'RobotoMono',
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
 
-                  // Center Dash separator
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    child: Text(
-                      '—',
-                      style: TextStyle(
-                        fontFamily: 'RobotoMono',
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
+                      // Center Dash separator
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 10),
+                        child: Text(
+                          '—',
+                          style: TextStyle(
+                            fontFamily: 'RobotoMono',
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
 
-                  // Away Score Pill
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.circular(6),
-                      boxShadow: [
-                        BoxShadow(
-                          offset: const Offset(0, 2),
-                          blurRadius: 3,
-                          spreadRadius: 0,
-                          color: Colors.black.withValues(alpha: 0.25),
+                      // Away Score Pill
+                      Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: Colors.black,
+                          borderRadius: BorderRadius.circular(6),
+                          boxShadow: [
+                            BoxShadow(
+                              offset: const Offset(0, 2),
+                              blurRadius: 3,
+                              spreadRadius: 0,
+                              color: Colors.black.withValues(alpha: 0.25),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: Center(
-                      child: Text(
-                        isPlayed ? '${match.awayScore ?? 0}' : '-',
-                        style: const TextStyle(
-                          fontFamily: 'RobotoMono',
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                        child: Center(
+                          child: Text(
+                            isPlayed ? '${match.awayScore ?? 0}' : '-',
+                            style: const TextStyle(
+                              fontFamily: 'RobotoMono',
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
+                  if (match.hasPenalties) ...[
+                    const Gap(4),
+                    Text(
+                      '${match.homePenalties} – ${match.awayPenalties} ${l10n.penaltiesShort}',
+                      style: TextStyle(fontFamily: 'RobotoMono', fontSize: 11, color: Colors.grey[700]),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -211,11 +233,7 @@ class CustomMatchCard extends StatelessWidget {
                     Text(
                       awayAssignedTeam,
                       textAlign: TextAlign.end,
-                      style: TextStyle(
-                        fontFamily: 'RobotoMono',
-                        fontSize: 11,
-                        color: Colors.grey[600],
-                      ),
+                      style: TextStyle(fontFamily: 'RobotoMono', fontSize: 11, color: Colors.grey[600]),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

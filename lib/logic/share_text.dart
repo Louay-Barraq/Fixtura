@@ -53,6 +53,9 @@ String buildShareText({
       .toUpperCase();
   String groupTag(MatchModel m) => m.groupIndex == null ? '' : '[${groupLetter(m.groupIndex!)}] ';
 
+  String penalties(MatchModel m) =>
+      m.hasPenalties ? ' (${m.homePenalties}–${m.awayPenalties} ${l10n.penaltiesShort})' : '';
+
   final realMatches = matches.where((m) => m.homeTeamId != null && m.awayTeamId != null).toList();
 
   final played = realMatches.where((m) => m.isPlayed).toList();
@@ -62,7 +65,7 @@ String buildShareText({
       ..writeln()
       ..writeln('${l10n.latestResults} · ${roundTitle(played.firstWhere((m) => m.roundNumber == lastRound))}');
     for (final m in played.where((m) => m.roundNumber == lastRound)) {
-      out.writeln('${groupTag(m)}${names[m.homeTeamId]} ${m.homeScore}–${m.awayScore} ${names[m.awayTeamId]}');
+      out.writeln('${groupTag(m)}${names[m.homeTeamId]} ${m.homeScore}–${m.awayScore} ${names[m.awayTeamId]}${penalties(m)}');
     }
   }
 

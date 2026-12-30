@@ -47,6 +47,10 @@ int tournamentProgress(TournamentType type, List<MatchModel> matches) {
 }
 
 /// League table for [teams] from the played, non-BYE matches among [matches].
+///
+/// Order: points, goal difference, goals scored, then the same three counted
+/// only in the matches between the players still level (head-to-head). Names
+/// decide only when all of that is equal.
 List<Standing> computeStandings(
   List<Team> teams,
   List<MatchModel> matches,
@@ -54,6 +58,43 @@ List<Standing> computeStandings(
   int pointsDraw,
   int pointsLoss,
 ) {
+  int byRecord(Standing a, Standing b) =>
+      Standing.compareRecord(a, b, pointsWin, pointsDraw, pointsLoss);
+
+  // Splits sorted [rows] into runs of players with the same record.
+  List<List<Standing>> levelRuns(List<Standing> rows) {
+    final runs = <List<Standing>>[];
+    for (final row in rows) {
+      if (runs.isNotEmpty && byRecord(runs.last.first, row) == 0) {
+        runs.last.add(row);
+      } else {
+        runs.add([row]);
+      }
+    }
+    return runs;
+  }
+
+  // Orders players who are level, by the table of their own matches. Players
+  // still level after that are compared again among themselves only.
+  List<Team> breakTie(List<Team> level) {
+    if (level.length < 2) return level;
+    final runs = levelRuns(_table(level, matches)..sort(byRecord));
+    if (runs.length == 1) {
+      return [...level]..sort((a, b) => a.name.compareTo(b.name));
+    }
+    return [for (final run in runs) ...breakTie([for (final s in run) s.team])];
+  }
+
+  final rows = _table(teams, matches)..sort(byRecord);
+  final byTeam = {for (final s in rows) s.team.id: s};
+  return [
+    for (final run in levelRuns(rows))
+      for (final team in breakTie([for (final s in run) s.team])) byTeam[team.id]!,
+  ];
+}
+
+/// Unsorted records of [teams], from the matches they played against each other.
+List<Standing> _table(List<Team> teams, List<MatchModel> matches) {
   final table = {for (final team in teams) team.id!: Standing(team: team)};
 
   for (final match in matches) {
@@ -85,8 +126,7 @@ List<Standing> computeStandings(
     }
   }
 
-  return table.values.toList()
-    ..sort((a, b) => Standing.compare(a, b, pointsWin, pointsDraw, pointsLoss));
+  return table.values.toList();
 }
 
 /// One sorted table per group, group A first.
@@ -160,8 +200,53 @@ int? knockoutWinner(MatchModel match) {
   if (!match.isPlayed) return null;
   final hs = match.homeScore, as = match.awayScore;
   if (hs == null || as == null) return match.homeTeamId ?? match.awayTeamId;
-  if (hs == as) return null;
-  return hs > as ? match.homeTeamId : match.awayTeamId;
+  if (hs != as) return hs > as ? match.homeTeamId : match.awayTeamId;
+
+  final hp = match.homePenalties, ap = match.awayPenalties;
+  if (hp == null || ap == null || hp == ap) return null;
+  return hp > ap ? match.homeTeamId : match.awayTeamId;
+}
+
+/// The bracket matches of a knockout or groups + knockout tournament.
+List<MatchModel> bracketMatches(TournamentType type, List<MatchModel> matches) =>
+    matches.where((m) => isKnockoutStage(type, m)).toList();
+
+/// Best players of a finished tournament, champion first: the top three of a
+/// league, or the two finalists of a bracket. Empty until it is finished.
+List<Team> podium(Tournament tournament, List<Team> teams, List<MatchModel> matches) {
+  final champion = championId(tournament, teams, matches);
+  if (champion == null) return const [];
+
+  if (tournament.type == TournamentType.roundRobin) {
+    return computeStandings(
+      teams,
+      matches,
+      tournament.pointsForWin,
+      tournament.pointsForDraw,
+      tournament.pointsForLoss,
+    ).take(3).map((s) => s.team).toList();
+  }
+
+  final finalMatch = bracketMatches(tournament.type, matches)
+      .reduce((a, b) => a.roundNumber >= b.roundNumber ? a : b);
+  final runnerUp = finalMatch.homeTeamId == champion ? finalMatch.awayTeamId : finalMatch.homeTeamId;
+  return [
+    for (final id in [champion, runnerUp]) ...teams.where((t) => t.id == id),
+  ];
+}
+
+/// Name for a rematch of [name]: "Cup" becomes "Cup #2", then "Cup #3".
+/// Skips names already in [taken].
+String rematchName(String name, Iterable<String> taken) {
+  final numbered = RegExp(r'^(.*) #(\d+)$').firstMatch(name);
+  final base = numbered?.group(1) ?? name;
+  var number = int.tryParse(numbered?.group(2) ?? '') ?? 1;
+  final used = taken.toSet();
+  String next;
+  do {
+    next = '$base #${++number}';
+  } while (used.contains(next));
+  return next;
 }
 
 /// The tournament winner once every counted match is played, else null.
@@ -179,7 +264,7 @@ int? championId(Tournament tournament, List<Team> teams, List<MatchModel> matche
     return table.isEmpty ? null : table.first.team.id;
   }
 
-  final bracket = matches.where((m) => isKnockoutStage(tournament.type, m)).toList();
+  final bracket = bracketMatches(tournament.type, matches);
   if (bracket.isEmpty) return null;
   final finalMatch = bracket.reduce((a, b) => a.roundNumber >= b.roundNumber ? a : b);
   return knockoutWinner(finalMatch);
